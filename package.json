@@ -1,0 +1,39 @@
+{
+  "name": "nova",
+  "version": "3.0.0",
+  "description": "A zero-dependency frontend framework. Write only JS/TS: no HTML, no CSS, no JSX.",
+  "type": "module",
+  "private": true,
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./router": "./src/router.js",
+    "./store": "./src/store.js",
+    "./testing": {
+      "types": "./src/testing/index.d.ts",
+      "default": "./src/testing/index.js"
+    },
+    "./testing/dom": "./src/testing/dom.js",
+    "./build": "./src/build/bundler.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "nova": "./bin/nova.js"
+  },
+  "files": [
+    "src",
+    "bin"
+  ],
+  "scripts": {
+    "test": "node test/run.mjs",
+    "dev": "node bin/nova.js dev demo",
+    "dev:router": "node bin/nova.js dev examples/router-app",
+    "build:router": "node bin/nova.js build examples/router-app --out dist"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
